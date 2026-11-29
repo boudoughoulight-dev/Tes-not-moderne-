@@ -1,0 +1,41 @@
+name: Compiler le deb
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Theos
+        uses: Randomblock1/theos-action@v1
+
+      - name: Installer le SDK iOS 10.3
+        run: |
+          export THEOS="${THEOS:-$HOME/theos}"
+          mkdir -p "$THEOS/sdks"
+          if ! ls -d "$THEOS"/sdks/iPhoneOS10.3*.sdk >/dev/null 2>&1; then
+            git clone --depth=1 https://github.com/theos/sdks /tmp/sdks
+            cp -R /tmp/sdks/iPhoneOS10.3*.sdk "$THEOS/sdks/" || { echo "ERREUR : aucun SDK iPhoneOS10.3 dans theos/sdks"; ls /tmp/sdks; exit 1; }
+          fi
+          SDK=$(ls -d "$THEOS"/sdks/iPhoneOS10.3*.sdk | head -n1)
+          VER=$(basename "$SDK" .sdk | sed 's/^iPhoneOS//')
+          echo "SDK utilisé : $SDK (version $VER)"
+          echo "SDKVER=$VER" >> "$GITHUB_ENV"
+
+      - name: Compiler (armv7, iOS 9.0 minimum)
+        run: |
+          export THEOS="${THEOS:-$HOME/theos}"
+          make package FINALPACKAGE=1 SDKVER="$SDKVER"
+          ls -l packages
+          dpkg-deb -I packages/*.deb
+
+      - name: Publier le .deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: deb
+          path: packages/*.deb

@@ -1,0 +1,9 @@
+Package: com.ncl.notificationcenterlite
+Name: NotificationCenterLite
+Version: 2.0.0
+Architecture: iphoneos-arm
+Description: Centre de notifications style iPadOS 18 pour iOS 9 (armv7)
+Maintainer: user
+Author: user
+Section: Tweaks
+Depends: mobilesubstrate
