@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Deux fonds (écran verrouillé et écran d’accueil), aperçu façon iPhone, police, couleur, taille, étirement de l’heure comme iOS 26. L’heure et la date sont les mêmes sur l’écran verrouillé et dans le centre de notifications.</string>
+			<key>label</key>
+			<string>Personnalisation</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>detail</key>
+			<string>NCLEditorController</string>
+			<key>label</key>
+			<string>Éditeur : écran verrouillé / accueil</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.ncl.notificationcenterlite</string>
+			<key>key</key>
+			<string>LockClock</string>
+			<key>label</key>
+			<string>Même heure sur l’écran verrouillé</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Notifications</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>0</integer>
+			<key>defaults</key>
+			<string>com.ncl.notificationcenterlite</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>NotifStyle</string>
+			<key>label</key>
+			<string>Afficher en</string>
+			<key>validTitles</key>
+			<array>
+				<string>Pile</string>
+				<string>Liste</string>
+				<string>Compteur</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+			</array>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.ncl.notificationcenterlite</string>
+			<key>key</key>
+			<string>NowPlaying</string>
+			<key>label</key>
+			<string>Widget musique</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Retire le centre de notifications d’iOS sur l’accueil et dans les apps (il reste sur l’écran verrouillé).</string>
+			<key>label</key>
+			<string>Centre d’origine</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.ncl.notificationcenterlite</string>
+			<key>key</key>
+			<string>HideOriginal</string>
+			<key>label</key>
+			<string>Retirer le centre d’origine</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>Ajoute des jpg/png dans /var/mobile/Library/NotificationCenterLite/Wallpapers : elles apparaissent dans la galerie de l’éditeur.</string>
+			<key>label</key>
+			<string>Images de fond</string>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>NotificationCenterLite</string>
+</dict>
+</plist>
